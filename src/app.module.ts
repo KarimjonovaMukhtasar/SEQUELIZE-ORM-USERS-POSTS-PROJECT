@@ -4,6 +4,8 @@ import { AppService } from './app.service';
 import {SequelizeModule} from "@nestjs/sequelize"
 import { UsersModule } from './users/users.module';
 import { PostsModule } from './posts/posts.module';
+import { APP_INTERCEPTOR } from '@nestjs/core';
+import { LoggingInterceptor } from './interceptors/logging.interceptor';
 
 @Module({
   imports: [
@@ -23,6 +25,7 @@ import { PostsModule } from './posts/posts.module';
     PostsModule
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, {provide: APP_INTERCEPTOR, useClass: LoggingInterceptor}],
 })
+
 export class AppModule {}
