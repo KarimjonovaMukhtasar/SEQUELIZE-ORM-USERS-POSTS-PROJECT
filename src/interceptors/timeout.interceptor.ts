@@ -1,18 +1,26 @@
-import { Injectable, NestInterceptor, ExecutionContext, CallHandler } from '@nestjs/common';
-import { Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import {
+  Injectable,
+  NestInterceptor,
+  ExecutionContext,
+  CallHandler,
+  RequestTimeoutException,
+} from '@nestjs/common';
+import { Observable, throwError, TimeoutError } from 'rxjs';
+import { catchError, timeout } from 'rxjs/operators';
 
 @Injectable()
-export class LoggingInterceptor implements NestInterceptor {
+export class TimeoutInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
-    console.log('THE SERVER HAS REACHED SUCCESSFULLY')
-    console.log('RIGHT NOW: ', Date.now());
-    
-    const now = Date.now();
-    return next
-      .handle()
-      .pipe(
-        tap(() => console.log(` ${Date.now() - now}ms`)),
-      );
+    return next.handle().pipe(
+      timeout(5000),
+      catchError((err) => {
+        if (err instanceof TimeoutError) {
+          console.log(err.message);
+          return throwError(() => new RequestTimeoutException());
+        }
+        console.log(err.message);
+        return throwError(() => err);
+      }),
+    );
   }
 }

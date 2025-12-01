@@ -1,4 +1,10 @@
-import { Injectable, NestInterceptor, ExecutionContext, CallHandler } from '@nestjs/common';
+import {
+  Injectable,
+  NestInterceptor,
+  ExecutionContext,
+  CallHandler,
+} from '@nestjs/common';
+
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 
@@ -10,7 +16,11 @@ export class LoggingInterceptor implements NestInterceptor {
     return next
       .handle()
       .pipe(
-        tap(() => console.log(`THE TIME SPENT UNTIL THE RESPONSE IS DELIVERED ${Date.now() - now}ms`)),
+        tap(() =>
+          console.log(
+            `THE TIME SPENT UNTIL THE RESPONSE IS DELIVERED ${Date.now() - now}ms`,
+          ),
+        ),
       );
   }
 }
