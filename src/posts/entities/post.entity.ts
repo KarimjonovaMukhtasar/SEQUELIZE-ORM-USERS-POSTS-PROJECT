@@ -1,8 +1,8 @@
 import { Column, DataType, Table, Model, ForeignKey, BelongsTo } from "sequelize-typescript";
 import { User } from "src/users/entities/user.entity";
 
-@Table({tableName: 'posts', paranoid: true, timestamps: true})
-export class Post extends Model<Post> {
+@Table({tableName: 'posts',  timestamps: true})
+export class Post extends Model{
      @Column({
         type: DataType.UUID,
         defaultValue: DataType.UUIDV4(),
@@ -12,7 +12,6 @@ export class Post extends Model<Post> {
 
      @Column({
         type: DataType.STRING,
-        allowNull: false
      })
      title: string
 

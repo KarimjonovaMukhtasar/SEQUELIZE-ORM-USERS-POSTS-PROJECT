@@ -1,9 +1,19 @@
-
+import { IsNotEmpty, IsString, IsNumber, IsPositive } from "class-validator"
 
 export class CreateUserDto {
-    @IsString()
-    name: string
+   @IsString()
+   @IsNotEmpty()
+   username: string
 
-    @IsString()
-    n
+   @IsString()
+   @IsNotEmpty()
+   password: string
+
+   @IsString()
+   @IsNotEmpty()
+   email: string
+
+   @IsNumber()
+   @IsPositive()
+   age: number
 }

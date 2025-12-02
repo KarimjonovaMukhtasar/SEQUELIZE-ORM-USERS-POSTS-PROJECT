@@ -15,7 +15,7 @@ import { LoggingInterceptor } from './interceptors/logging.interceptor';
       host:"localhost",
       username:"postgres",
       database:"Sequelize",
-      password:"Resilient1804",
+      password:"root",
       models:[],
       autoLoadModels:true,
       synchronize:true,
